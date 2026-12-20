@@ -25,8 +25,8 @@ def validate(text):
         raise TypeError("excuse must be a string")
     if text.strip() != text:
         raise ValueError("excuse must not be padded with space")
-    if "\n" in text or "\r" in text:
-        raise ValueError("excuse must be a single line")
+    if "\n" in text or "\r" in text or "\t" in text:
+        raise ValueError("excuse must be a single clean line")
     if len(text) < 1:
         raise ValueError("excuse must not be empty")
     if len(text) > LIMIT:
